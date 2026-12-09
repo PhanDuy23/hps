@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" fill="none" role="img" aria-label="HPS 666 Logistics">
+  <g transform="translate(4 12)">
+    <defs>
+      <linearGradient id="routeFull" x1="16" y1="36" x2="41" y2="20" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#0B5CFF"/>
+        <stop offset="1" stop-color="#0845C7"/>
+      </linearGradient>
+    </defs>
+    <rect width="52" height="52" rx="14" fill="#F4F6FA" stroke="#E2E7F0" stroke-width="1.25"/>
+    <circle cx="16" cy="36" r="4.25" fill="#0D9488"/>
+    <path d="M16 36c10 0 15.5-10 25-16" stroke="url(#routeFull)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M41 20l-5-4M41 20l1 6" stroke="#0845C7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="17" r="3.5" fill="#FF5A1F"/>
+  </g>
+  <text x="68" y="44" font-family="'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700" fill="#0C1222" letter-spacing="-0.02em">HPS <tspan fill="#0B5CFF" font-weight="800">666</tspan></text>
+  <text x="70" y="62" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6B7289" letter-spacing="0.08em">LOGISTICS &#183; TRUNG QU&#7888;C &#8211; VI&#7878;T NAM</text>
+</svg>

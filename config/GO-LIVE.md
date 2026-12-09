@@ -3,25 +3,26 @@
 **Đây là file duy nhất cần mở khi đổi domain / số điện thoại.**  
 Tìm trong project (Ctrl+Shift+F) theo các giá trị bên dưới.
 
-## Giá trị đang dùng (dev / placeholder)
+## Giá trị đang dùng
 
 | Mục | Giá trị hiện tại | Ghi chú |
 |-----|------------------|---------|
 | **SITE_URL (FAKE)** | `https://hps666.vn` | Domain giả — **đổi thành domain thật** trước go-live |
-| **SĐT hiển thị (DEV)** | `0975758540` | Số dev — **đổi về SĐT công ty** (README: `0397544991`) |
-| **tel:** | `+84975758540` | Cùng SĐT dev |
-| **Zalo** | `https://zalo.me/0332553991` | SĐT Zalo riêng; có thể đổi link Zalo OA sau |
+| **SĐT / Hotline / Zalo** | `0332553991` | Đang dùng chung 1 số `03` cho gọi + Zalo |
+| **tel:** | `+84332553991` | Cùng SĐT |
+| **Zalo** | `https://zalo.me/0332553991` | Có thể đổi link Zalo OA sau |
 
 ## File cần sửa khi đổi
 
 1. [`index.html`](../index.html) — `canonical`, `og:*`, `twitter:*`, JSON-LD, link `tel:`, Zalo, footer, FAQ, meta description  
-2. [`robots.txt`](../robots.txt) — dòng `Sitemap:`  
-3. [`sitemap.xml`](../sitemap.xml) — thẻ `<loc>`  
+2. [`js/site.js`](../js/site.js) — `ZALO_CHAT_URL`  
+3. [`robots.txt`](../robots.txt) — dòng `Sitemap:`  
+4. [`sitemap.xml`](../sitemap.xml) — thẻ `<loc>`  
 
 ## Cách đổi nhanh
 
-1. **Domain:** Find `https://hps666.vn` → thay bằng domain production (không quên `https://`, không slash thừa nếu bạn thống nhất một kiểu).  
-2. **Số điện thoại:** Find `0975758540` và `84975758540` và `0975 758 540` → thay bằng SĐT production.  
+1. **Domain:** Find `https://hps666.vn` → thay bằng domain production (không quên `https://`).  
+2. **Số điện thoại:** Find `0332553991`, `84332553991`, `0332 553 991` → thay nếu đổi số.  
 3. Mở Search Console, gửi lại `sitemap.xml` sau khi domain đúng.
 
 ## Giờ làm việc (đã xác nhận)

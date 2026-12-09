@@ -4,8 +4,8 @@
 
 **Mở [`config/GO-LIVE.md`](config/GO-LIVE.md)** — checklist đầy đủ.
 
-- **Domain đang dùng (FAKE):** `https://hps666.vn` — tìm & thay trong `index.html`, `robots.txt`, `sitemap.xml`.
-- **SĐT trên web (DEV):** `0975758540` — SĐT công ty thật nằm bên dưới (`0397544991`), đổi khi lên production.
+- **Domain đang dùng (FAKE):** `https://hps666.vn` — chưa có domain thật; tìm & thay trong `index.html`, `robots.txt`, `sitemap.xml` khi có.
+- **SĐT / Zalo trên web:** `0332553991` (Hotline + Zalo cùng số).
 - Sau khi có domain thật: đăng ký [Google Search Console](https://search.google.com/search-console) và gửi sitemap.
 
 ---

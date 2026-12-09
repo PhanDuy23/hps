@@ -18,52 +18,85 @@
   if (!quoteForm) return;
 
   var statusEl = quoteForm.querySelector('.form-status');
-  var submitBtn = quoteForm.querySelector('button');
+  var previewEl = document.getElementById('quote-message-preview');
+  var previewTextEl = document.getElementById('quote-message-text');
+  var copyAgainBtn = document.getElementById('quote-copy-again');
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
 
-  // Không backend: mở chat Zalo + copy nội dung để khách dán gửi
   var ZALO_CHAT_URL = 'https://zalo.me/0332553991';
 
-  var requiredLabels = {
-    fullName: 'họ tên',
-    phone: 'số điện thoại hợp lệ',
-    cargoType: 'loại hàng'
-  };
+  var fieldLines = [
+    ['phone', 'SĐT / Zalo'],
+    ['cargoType', 'Loại hàng'],
+    ['weightKg', 'Khối lượng', ' kg'],
+    ['volumeM3', 'Số khối', ' m³'],
+    ['originCn', 'Điểm đi (TQ)'],
+    ['destVn', 'Điểm đến (VN)'],
+    ['note', 'Ghi chú']
+  ];
 
   function buildZaloMessage(formValues) {
-    var lines = [
-      'Xin chào HPS 666, em cần báo giá vận chuyển TQ – VN:',
-      '',
-      '• Họ tên: ' + formValues.fullName,
-      '• SĐT / Zalo: ' + formValues.phone,
-      '• Loại hàng: ' + formValues.cargoType
-    ];
-    if (formValues.weightKg) lines.push('• Khối lượng: ' + formValues.weightKg + ' kg');
-    if (formValues.volumeM3) lines.push('• Số khối: ' + formValues.volumeM3 + ' m³');
-    if (formValues.originCn) lines.push('• Điểm đi (TQ): ' + formValues.originCn);
-    if (formValues.destVn) lines.push('• Điểm đến (VN): ' + formValues.destVn);
-    if (formValues.note) lines.push('• Ghi chú: ' + formValues.note);
+    var lines = ['Xin chào HPS 666, tôi cần báo giá vận chuyển TQ – VN.'];
+    var details = [];
+    fieldLines.forEach(function (field) {
+      var value = formValues[field[0]];
+      if (!value) return;
+      details.push('• ' + field[1] + ': ' + value + (field[2] || ''));
+    });
+    if (details.length) {
+      lines.push('');
+      lines = lines.concat(details);
+    }
     return lines.join('\n');
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('is-visible');
+    }, 3200);
+  }
+
+  function copyTextSync(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, text.length);
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (err) {
+      ok = false;
     }
-    return new Promise(function (resolve, reject) {
-      var area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.left = '-9999px';
-      document.body.appendChild(area);
-      area.select();
-      try {
-        if (!document.execCommand('copy')) throw new Error('copy failed');
-        resolve();
-      } catch (err) {
-        reject(err);
-      } finally {
-        document.body.removeChild(area);
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function showMessagePreview(message) {
+    if (!previewEl || !previewTextEl) return;
+    previewTextEl.value = message;
+    previewEl.hidden = false;
+  }
+
+  if (copyAgainBtn && previewTextEl) {
+    copyAgainBtn.addEventListener('click', function () {
+      var text = previewTextEl.value;
+      if (copyTextSync(text)) {
+        showToast('Đã copy lại — dán vào Zalo');
+        previewTextEl.focus();
+        previewTextEl.select();
+      } else {
+        previewTextEl.focus();
+        previewTextEl.select();
+        showToast('Chọn text rồi Ctrl+C');
       }
     });
   }
@@ -72,60 +105,31 @@
     event.preventDefault();
     statusEl.className = 'form-status';
     statusEl.textContent = '';
+    if (previewEl) previewEl.hidden = true;
 
     var formValues = {};
     new FormData(quoteForm).forEach(function (value, key) {
       formValues[key] = String(value).trim();
     });
 
-    // Honeypot: bỏ qua bot điền field ẩn
+    // Honeypot
     if (formValues.website) return;
 
-    var invalidFields = [];
-    quoteForm.querySelectorAll('.is-invalid').forEach(function (el) {
-      el.classList.remove('is-invalid');
-    });
+    var message = buildZaloMessage(formValues);
+    var copied = copyTextSync(message);
+    showMessagePreview(message);
+    window.open(ZALO_CHAT_URL, '_blank', 'noopener,noreferrer');
 
-    if (!formValues.fullName) invalidFields.push('fullName');
-    if (!/^(\+?84|0)\d{8,10}$/.test((formValues.phone || '').replace(/[\s.\-]/g, ''))) {
-      invalidFields.push('phone');
-    }
-    if (!formValues.cargoType) invalidFields.push('cargoType');
-
-    if (invalidFields.length) {
-      invalidFields.forEach(function (fieldName) {
-        quoteForm.elements[fieldName].classList.add('is-invalid');
-      });
-      quoteForm.elements[invalidFields[0]].focus();
+    if (copied) {
+      statusEl.className = 'form-status is-success';
+      statusEl.textContent =
+        '✓ Đã mở Zalo và copy sẵn nội dung. Dán (Ctrl+V / giữ để dán) rồi gửi.';
+      showToast('Đã copy — dán vào Zalo');
+    } else {
       statusEl.className = 'form-status is-error';
       statusEl.textContent =
-        'Vui lòng nhập ' +
-        invalidFields.map(function (name) { return requiredLabels[name]; }).join(', ') +
-        '.';
-      return;
+        'Đã mở Zalo. Dùng ô bên dưới → Copy lại hoặc Ctrl+C rồi dán.';
+      showToast('Copy tay từ ô bên dưới');
     }
-
-    var message = buildZaloMessage(formValues);
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Đang mở Zalo…';
-
-    copyText(message)
-      .then(function () {
-        window.open(ZALO_CHAT_URL, '_blank', 'noopener,noreferrer');
-        quoteForm.reset();
-        statusEl.className = 'form-status is-success';
-        statusEl.textContent =
-          '✓ Đã mở Zalo và copy sẵn nội dung. Anh/chị dán (Ctrl+V) rồi gửi giúp em.';
-      })
-      .catch(function () {
-        window.open(ZALO_CHAT_URL, '_blank', 'noopener,noreferrer');
-        statusEl.className = 'form-status is-error';
-        statusEl.textContent =
-          'Đã mở Zalo. Không copy được tự động — anh/chị gửi lại thông tin trên form giúp em.';
-      })
-      .then(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Gửi yêu cầu báo giá';
-      });
   });
 })();
