@@ -31,3 +31,9 @@ Tìm trong project (Ctrl+Shift+F) theo các giá trị bên dưới.
 - Thứ 7: 8:00 – 12:00  
 
 (Nằm trong footer + JSON-LD `openingHoursSpecification` trong `index.html`.)
+
+## SEO khác (khi có thêm kênh)
+
+- **`sameAs` trong JSON-LD** (`index.html`): hiện có Zalo + Google Maps. Khi có **Facebook / YouTube / Zalo OA**, thêm URL vào mảng `sameAs` của `Organization`.
+- **`geo` trong LocalBusiness**: tọa độ gần Vinhomes Ocean Park Gia Lâm — nếu địa chỉ văn phòng đổi, cập nhật `latitude` / `longitude` và link Maps.
+- **`sitemap.xml`**: cập nhật `<lastmod>` khi chỉnh nội dung đáng kể trên trang chủ.

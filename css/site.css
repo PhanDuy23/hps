@@ -63,6 +63,13 @@ a {
   color: var(--brand);
 }
 
+/* Mobile Safari auto-link phone/MST — giữ style như text thường */
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: none !important;
+  font: inherit !important;
+}
+
 h1,
 h2,
 h3 {
@@ -471,7 +478,7 @@ footer[id] {
 
 .trust-strip__grid li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   font-size: 14px;
   font-weight: 600;
@@ -780,6 +787,16 @@ footer[id] {
 .price-table__row span:last-child {
   color: var(--brand);
   font-weight: 700;
+}
+
+.price-table__row span:last-child a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.price-table__row span:last-child a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .pricing-cta {
@@ -1213,6 +1230,24 @@ footer[id] {
   color: rgba(255, 255, 255, 0.5);
 }
 
+.site-footer a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer__meta a,
+.site-footer__legal a,
+.site-footer a[x-apple-data-detectors] {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
 .contact-list {
   list-style: none;
   display: grid;
@@ -1247,6 +1282,12 @@ footer[id] {
 
 .contact-list a:hover {
   text-decoration: underline;
+}
+
+.contact-list a[href^="tel"],
+.contact-list a[href^="mailto"] {
+  color: #fff;
+  text-decoration: none;
 }
 
 .site-footer__legal {
