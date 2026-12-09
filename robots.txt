@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# SITE_URL FAKE — đổi trong config/GO-LIVE.md
+Sitemap: https://hps666.vn/sitemap.xml

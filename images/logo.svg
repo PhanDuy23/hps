@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    
+    <linearGradient id="textGrad" x1="8%" y1="50%" x2="88%" y2="50%">
+      <stop offset="0%" stop-color="#311B52" />
+      <stop offset="35%" stop-color="#2B246B" />
+      <stop offset="70%" stop-color="#1D448E" />
+      <stop offset="100%" stop-color="#0F62B5" />
+    </linearGradient>
+
+    
+    <linearGradient id="topSwooshGrad" x1="0%" y1="60%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#2274A5" />
+      <stop offset="55%" stop-color="#3BB2D0" />
+      <stop offset="85%" stop-color="#6FE3F7" />
+      <stop offset="100%" stop-color="#19679B" />
+    </linearGradient>
+
+    
+    <linearGradient id="bottomSwooshGrad" x1="0%" y1="40%" x2="100%" y2="40%">
+      <stop offset="0%" stop-color="#0A3A75" />
+      <stop offset="32%" stop-color="#1859B8" />
+      <stop offset="68%" stop-color="#485AC4" />
+      <stop offset="100%" stop-color="#8A82D6" />
+    </linearGradient>
+
+    
+    <linearGradient id="innerSwooshGrad" x1="0%" y1="20%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#2C6FD1" />
+      <stop offset="60%" stop-color="#5870D6" />
+      <stop offset="100%" stop-color="#A8A4E6" />
+    </linearGradient>
+
+    
+    <radialGradient id="bigStarGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#9BEBF9" />
+      <stop offset="100%" stop-color="#43B4D9" />
+    </radialGradient>
+
+    
+    <radialGradient id="smallStarGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#B9EFFA" />
+      <stop offset="100%" stop-color="#60B8DC" />
+    </radialGradient>
+
+    
+    <linearGradient id="rightTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D9EE8" />
+      <stop offset="55%" stop-color="#769CF0" />
+      <stop offset="100%" stop-color="#B4C6F7" />
+    </linearGradient>
+
+    
+    <radialGradient id="glintGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="40%" stop-color="#D9F7FF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  
+  
+  <path d="M 192 246 C 308 184, 488 134, 578 168 C 602 178, 610 198, 603 216 C 600 196, 586 183, 560 177 C 474 156, 305 198, 192 246 Z" fill="#155D8A" />
+  
+  <path d="M 192 246 C 312 180, 492 126, 582 162 C 605 172, 612 192, 604 212 C 602 190, 587 175, 560 169 C 474 148, 304 195, 192 246 Z" fill="url(#topSwooshGrad)" />
+  
+  <path d="M 248 216 C 358 162, 502 124, 578 156 C 594 163, 603 174, 605 186 C 599 172, 586 164, 568 159 C 492 135, 355 168, 248 216 Z" fill="#9BF0FF" opacity="0.85" />
+
+  
+  
+  <path d="M 642 160 C 682 156, 718 180, 725 220 C 708 194, 678 175, 642 160 Z" fill="url(#rightTailGrad)" />
+
+  
+  <path d="M 622 65 Q 628 112 676 118 Q 628 124 622 171 Q 616 124 568 118 Q 616 112 622 65 Z" fill="url(#bigStarGrad)" stroke="#47B2D6" stroke-width="1.2" />
+
+  
+  <path d="M 718 196 Q 721 218 744 221 Q 721 224 718 246 Q 715 224 692 221 Q 715 218 718 196 Z" fill="url(#smallStarGrad)" stroke="#68B5D8" stroke-width="0.9" />
+
+  
+  <path d="M 652 172 Q 654 185 668 187 Q 654 189 652 202 Q 650 189 636 187 Q 650 185 652 172 Z" fill="url(#smallStarGrad)" stroke="#7BBCD9" stroke-width="0.8" />
+
+  
+  <text x="392" y="346" text-anchor="middle" font-family="&#39;Times New Roman&#39;, &#39;Liberation Serif&#39;, Georgia, serif" font-weight="700" font-size="136" letter-spacing="1" fill="url(#textGrad)">HPS 666</text>
+
+  
+  
+  <path d="M 196 474 C 315 486, 468 446, 578 378 C 472 452, 316 492, 196 474 Z" fill="#8E96B8" opacity="0.75" />
+
+  
+  <path d="M 122 362 C 138 424, 244 452, 385 426 C 468 410, 540 382, 594 348 L 598 358 C 538 396, 458 426, 372 440 C 228 463, 124 432, 114 366 Z" fill="url(#innerSwooshGrad)" />
+
+  
+  <path d="M 96 330 C 42 406, 98 476, 232 476 C 356 476, 496 426, 598 358 L 591 346 C 488 408, 352 452, 234 450 C 118 448, 72 394, 96 330 Z" fill="url(#bottomSwooshGrad)" />
+
+  
+  <path d="M 88 386 C 114 446, 218 466, 354 442 C 446 426, 528 394, 593 353 C 526 390, 444 420, 354 436 C 220 458, 118 438, 88 386 Z" fill="#A6D4FF" opacity="0.65" />
+
+  
+  <ellipse cx="182" cy="458" rx="34" ry="7" fill="url(#glintGrad)" />
+  <path d="M 182 443 Q 184 456 202 458 Q 184 460 182 473 Q 180 460 162 458 Q 180 456 182 443 Z" fill="#FFFFFF" />
+</svg>
