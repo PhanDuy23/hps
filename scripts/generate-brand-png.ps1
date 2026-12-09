@@ -42,21 +42,59 @@ function Draw-Mark {
   $G.FillEllipse((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 90, 31))), ($X + $Size * 0.8 - $Size * 0.06), ($Y + $Size * 0.2 - $Size * 0.06), ($Size * 0.12), ($Size * 0.12))
 }
 
+function Add-RoundedRectPath {
+  param(
+    [System.Drawing.Drawing2D.GraphicsPath]$Path,
+    [int]$X,
+    [int]$Y,
+    [int]$W,
+    [int]$H,
+    [int]$Radius
+  )
+  $d = $Radius * 2
+  $Path.AddArc($X, $Y, $d, $d, 180, 90)
+  $Path.AddArc($X + $W - $d, $Y, $d, $d, 270, 90)
+  $Path.AddArc($X + $W - $d, $Y + $H - $d, $d, $d, 0, 90)
+  $Path.AddArc($X, $Y + $H - $d, $d, $d, 90, 90)
+  $Path.CloseFigure()
+}
+
+# Khớp images/logo-mark.svg: nền trong suốt, ô xanh bo góc (rx=11/48)
 function Save-AppIconPng {
   param([string]$Path, [int]$Size)
   $bmp = New-Object System.Drawing.Bitmap $Size, $Size
   $g = [System.Drawing.Graphics]::FromImage($bmp)
-  $g.Clear([System.Drawing.Color]::FromArgb(11, 92, 255))
-  $r = [math]::Round($Size * 0.28)
-  $g.FillEllipse((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(11, 92, 255))), 0, 0, $Size, $Size)
-  $penW = New-Object System.Drawing.Pen ([System.Drawing.Color]::White, [math]::Max(2, $Size * 0.1))
-  $penW.StartCap = 'Round'
-  $penW.EndCap = 'Round'
-  $g.DrawLine($penW, ($Size * 0.22), ($Size * 0.62), ($Size * 0.62), ($Size * 0.32))
-  $g.DrawLine($penW, ($Size * 0.62), ($Size * 0.32), ($Size * 0.54), ($Size * 0.24))
-  $g.DrawLine($penW, ($Size * 0.62), ($Size * 0.32), ($Size * 0.68), ($Size * 0.38))
-  $g.FillEllipse((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(45, 212, 191))), ($Size * 0.16), ($Size * 0.52), ($Size * 0.16), ($Size * 0.16))
-  $g.FillEllipse((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 122, 69))), ($Size * 0.66), ($Size * 0.18), ($Size * 0.14), ($Size * 0.14))
+  $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+  $g.Clear([System.Drawing.Color]::Transparent)
+
+  $corner = [math]::Max(2, [math]::Round($Size * 11 / 48))
+  $boxPath = New-Object System.Drawing.Drawing2D.GraphicsPath
+  Add-RoundedRectPath -Path $boxPath -X 0 -Y 0 -W ($Size - 1) -H ($Size - 1) -Radius $corner
+  $g.FillPath((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(11, 92, 255))), $boxPath)
+
+  $s = $Size / 48.0
+  $tealR = 5 * $s
+  $tealCx = 11.5 * $s
+  $tealCy = 34 * $s
+  $g.FillEllipse(
+    (New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(45, 212, 191))),
+    ($tealCx - $tealR), ($tealCy - $tealR), ($tealR * 2), ($tealR * 2)
+  )
+
+  $penW = New-Object System.Drawing.Pen ([System.Drawing.Color]::White, [math]::Max(1.5, 5.25 * $s))
+  $penW.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+  $penW.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+  $penW.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+  $g.DrawLine($penW, (11.5 * $s), (34 * $s), (37.5 * $s), (12.5 * $s))
+  $g.DrawLine($penW, (37.5 * $s), (12.5 * $s), ((37.5 - 6.2) * $s), ((12.5 - 5) * $s))
+  $g.DrawLine($penW, (37.5 * $s), (12.5 * $s), ((37.5 + 1.8) * $s), ((12.5 + 7.2) * $s))
+
+  $or = 4.25 * $s
+  $g.FillEllipse(
+    (New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 90, 31))),
+    ((40.5 * $s) - $or), ((9.5 * $s) - $or), ($or * 2), ($or * 2)
+  )
+
   $g.Dispose()
   $bmp.Save($Path, [System.Drawing.Imaging.ImageFormat]::Png)
   $bmp.Dispose()
